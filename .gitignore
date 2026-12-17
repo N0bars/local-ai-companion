@@ -8,3 +8,4 @@ personality.txt
 .env
 *.key
 history*.json
+history*.txt

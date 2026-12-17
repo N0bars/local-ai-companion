@@ -11,7 +11,7 @@ It doesn't remember earlier messages yet. That's the next thing I'm adding.
 
 ## Planned
 
-- [ ] Conversation memory
+- [x] Conversation memory
 - [ ] Voice: listening and speaking
 - [ ] Seeing the screen
 - [ ] Watching YouTube together
