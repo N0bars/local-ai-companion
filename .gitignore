@@ -1,0 +1,10 @@
+# Big or rebuildable things that don't belong on GitHub
+.venv/
+models/
+__pycache__/
+
+# Private things: your own personality, API keys and saved chats
+personality.txt
+.env
+*.key
+history*.json
