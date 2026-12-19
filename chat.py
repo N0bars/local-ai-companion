@@ -32,7 +32,7 @@ def ask(user_text):
     print()
     history.append({"role": "assistant", "content": answer})
     expression, words = split_reply(answer)
-    speak(words)
+    speak(words, expression)
     HISTORY_FILE.write_text(json.dumps(history), encoding="utf-8")
     return answer
 
