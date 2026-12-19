@@ -10,8 +10,9 @@ model = ChatterboxTTS.from_pretrained(device=device)
 
 def emotion_to_settings(expression):
     """Turn the face sliders into two voice settings: exaggeration and cfg_weight."""
+    # Note: above about 1.3 exaggeration, Chatterbox can get unstable (odd sounds, rushing).
     if expression is None:
-        return 0.5, 0.5  # no feelings given: a calm, normal voice
+        return 0.6, 0.4  # no feelings given: a lively, normal voice
 
     # How strong is the feeling right now? Take the biggest slider (0 to 10).
     # eyes_open rests at 5, so we measure how far it is from 5.
@@ -24,10 +25,14 @@ def emotion_to_settings(expression):
         abs(expression["eyes_open"] - 5) * 2,
     )
 
-    # Stronger feeling = more emotion in the voice (0.4 calm, up to 1.0 very dramatic).
-    exaggeration = 0.4 + intensity * 0.06
-    # Lower cfg_weight = slower, more dramatic pacing. Never go below 0.3.
-    cfg_weight = max(0.5 - intensity * 0.02, 0.3)
+    # Stronger feeling = more emotion in the voice (0.6 normal, up to 1.2 very dramatic).
+    exaggeration = 0.6 + intensity * 0.06
+    # Lower cfg_weight = slower, more dramatic pacing (0.4 normal, down to 0.25).
+    cfg_weight = 0.4 - intensity * 0.015
+
+    # Keep both inside safe limits.
+    exaggeration = min(max(exaggeration, 0.6), 1.2)
+    cfg_weight = min(max(cfg_weight, 0.25), 0.4)
     return exaggeration, cfg_weight
 
 

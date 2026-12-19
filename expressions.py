@@ -19,6 +19,24 @@ SLIDERS = {
 # The face when nothing special is happening. Any slider not listed here rests at 0.
 NEUTRAL = {"eyes_open": 5}
 
+# Sometimes the AI writes a mood word like "[shy]" instead of numbers.
+# Each mood word here turns into a ready-made set of sliders.
+MOODS = {
+    "happy":       {"smile": 8, "eyes_open": 7, "blush": 2, "lean_in": 5},
+    "excited":     {"smile": 10, "eyes_open": 9, "blush": 3, "lean_in": 8},
+    "shy":         {"smile": 3, "eyes_open": 4, "blush": 7, "head_tilt": 5, "brows_worried": 3},
+    "embarrassed": {"smile": 2, "eyes_open": 3, "blush": 9, "head_tilt": 4, "brows_worried": 4},
+    "sad":         {"frown": 7, "eyes_open": 3, "brows_worried": 7, "head_tilt": 3},
+    "angry":       {"frown": 8, "eyes_open": 7, "brows_angry": 9, "lean_in": 6},
+    "worried":     {"frown": 4, "eyes_open": 6, "brows_worried": 8, "lean_in": 3},
+    "surprised":   {"smile": 2, "eyes_open": 10, "brows_worried": 3},
+    "curious":     {"smile": 3, "eyes_open": 7, "head_tilt": 7, "lean_in": 6},
+    "calm":        {"smile": 3, "eyes_open": 5},
+    "playful":     {"smile": 8, "eyes_open": 6, "head_tilt": 6, "lean_in": 5, "blush": 2},
+    "flustered":   {"smile": 4, "eyes_open": 8, "blush": 10, "brows_worried": 6},
+    "nervous":     {"smile": 1, "frown": 3, "eyes_open": 6, "brows_worried": 7, "blush": 3},
+}
+
 
 def make_rules():
     """Write the instructions that tell the AI how to use the sliders."""
@@ -53,6 +71,14 @@ def split_reply(answer):
 
     # Find every "name=number" inside the brackets.
     inside = answer[start + 1:end].lower()
+
+    # If there is a mood word (like "shy"), use its ready-made sliders first.
+    for word in re.findall(r"[a-z]+", inside):
+        if word in MOODS:
+            expression.update(MOODS[word])
+            break  # use only the first mood word
+
+    # Any "name=number" values still win over the mood.
     for name, number in re.findall(r"(\w+)\s*[=:]\s*(\d+)", inside):
         if name in expression:
             expression[name] = min(int(number), 10)  # never above 10
@@ -64,5 +90,10 @@ def split_reply(answer):
 # A small test. It runs only when you start this file directly.
 if __name__ == "__main__":
     expression, words = split_reply("[smile=2 eyes_open=9 head_tilt=7] Sarah? Who is that?")
+    print("Face: ", expression)
+    print("Words:", words)
+
+    # A mood word instead of numbers.
+    expression, words = split_reply("[shy] Thank you... that means a lot.")
     print("Face: ", expression)
     print("Words:", words)
