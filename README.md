@@ -7,7 +7,6 @@ An AI companion with a personality that runs on my own PC. I'm building it from 
 - Text chat with a local model (Qwen3.5 4B, through Ollama)
 - A personality you can change: copy `personality.example.txt` to `personality.txt` and edit it
 
-It doesn't remember earlier messages yet. That's the next thing I'm adding.
 
 ## Planned
 

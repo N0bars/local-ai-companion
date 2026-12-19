@@ -1,6 +1,8 @@
 import ollama
 import json
 from pathlib import Path
+from voice import speak
+from expressions import split_reply, make_rules
 
 MODEL = "qwen3.5:4b"
 
@@ -15,6 +17,7 @@ if HISTORY_FILE.exists():
     history = json.loads(HISTORY_FILE.read_text(encoding="utf-8"))
 else:
     history = [{"role": "system", "content": PERSONALITY}]
+    history[0]["content"] = PERSONALITY + make_rules()
 
 
 def ask(user_text):
@@ -28,6 +31,8 @@ def ask(user_text):
         answer = answer + piece
     print()
     history.append({"role": "assistant", "content": answer})
+    expression, words = split_reply(answer)
+    speak(words)
     HISTORY_FILE.write_text(json.dumps(history), encoding="utf-8")
     return answer
 
