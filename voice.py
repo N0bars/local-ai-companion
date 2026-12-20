@@ -22,7 +22,7 @@ def emotion_to_temperature(expression):
     low = calm and steady, high = livelier and more varied.
     """
     if expression is None:
-        return 0.75  # no feelings given: a normal voice
+        return 0.85# no feelings given: a normal voice
 
     # How strong is the feeling right now? Take the biggest slider (0 to 10).
     # eyes_open rests at 5, so we measure how far it is from 5.
@@ -36,10 +36,10 @@ def emotion_to_temperature(expression):
     )
 
     # Calm = 0.7, very strong feelings = up to 0.9.
-    temperature = 0.7 + intensity * 0.02
+    temperature = 0.8 + intensity * 0.1
 
     # Keep it inside safe limits (too high makes odd sounds).
-    temperature = min(max(temperature, 0.7), 0.9)
+    temperature = min(max(temperature, 0.8), 0.9)
     return temperature
 
 
