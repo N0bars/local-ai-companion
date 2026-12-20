@@ -37,6 +37,10 @@ MOODS = {
     "nervous":     {"smile": 1, "frown": 3, "eyes_open": 6, "brows_worried": 7, "blush": 3},
 }
 
+# Sound tags the voice (Chatterbox Turbo) can play as real sounds, like a laugh.
+# These are NOT sliders: they stay in the words so the voice hears them.
+SOUND_TAGS = ["laugh", "chuckle", "sigh", "gasp", "cough", "sniff", "groan", "clear throat", "shush"]
+
 
 def make_rules():
     """Write the instructions that tell the AI how to use the sliders."""
@@ -53,8 +57,9 @@ You control your own face and body with sliders from 0 to 10:
 
 Start every reply with one pair of square brackets that sets every slider to match how you feel right now.
 After the brackets, write only the words you say out loud, in two or three short sentences.
+You may add one sound tag like [laugh], [chuckle], [sigh] or [gasp] inside your words, but not in every reply.
 Never describe actions, expressions or tone. Never use asterisks.
-Example: [smile=8 frown=0 eyes_open=7 brows_angry=0 brows_worried=0 blush=4 head_tilt=2 lean_in=5] Welcome back! How was your day?"""
+Example: [smile=8 frown=0 eyes_open=7 brows_angry=0 brows_worried=0 blush=4 head_tilt=2 lean_in=5] Welcome back! [laugh] How was your day?"""
 
 
 def split_reply(answer):
@@ -68,6 +73,11 @@ def split_reply(answer):
     end = answer.find("]")
     if start == -1 or end < start:
         return expression, answer.strip()  # no brackets: keep all the words
+
+    # If the first brackets are a sound tag like [laugh], the AI forgot the sliders.
+    # Keep the tag in the words so the voice still plays it.
+    if answer[start + 1:end].strip().lower() in SOUND_TAGS:
+        return expression, answer.strip()
 
     # Find every "name=number" inside the brackets.
     inside = answer[start + 1:end].lower()
@@ -95,5 +105,10 @@ if __name__ == "__main__":
 
     # A mood word instead of numbers.
     expression, words = split_reply("[shy] Thank you... that means a lot.")
+    print("Face: ", expression)
+    print("Words:", words)
+
+    # A sound tag later in the reply stays in the words, so the voice can laugh.
+    expression, words = split_reply("[smile=9 blush=6] Really? [laugh] You're so sweet.")
     print("Face: ", expression)
     print("Words:", words)

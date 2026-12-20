@@ -9,3 +9,5 @@ personality.txt
 *.key
 history*.json
 history*.txt
+personality_old.txt
+voices/
