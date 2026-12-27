@@ -10,12 +10,10 @@ It has two main parts:
 ## What works now
 
 - Text chat with a local model: [G4 MeroMero 26B](https://huggingface.co/zerofata/G4-MeroMero-26B-A4B-gguf), through Ollama. A smaller model works too
-- A voice that speaks every reply, with moods and sounds like a laugh or a sigh
-- The brain can run on a second computer
+- Closest you could get to sounding like a human or your favorite anime character, I would say its better than Grok tbh which you have to pay for!!
+- Made the brain run on a second computer cuz I poor
 - Conversation memory: the chat is saved in `history.json`
-- A personality you can change
-
-You type, and it talks back. It can't listen to you yet.
+- Editable personality and you can change the voice too!
 
 ## Planned
 
@@ -38,6 +36,8 @@ You type, and it talks back. It can't listen to you yet.
 I use A because the brain and the voice both need graphics memory. With the brain on the 4060, the 2070 has room for the voice and, later, for listening.
 
 In B they share one graphics card, so use a smaller model.
+
+But smaller models brings in so much AI slop and it genuinely throws you off the immersion sooo.... 
 
 ## Set it up
 
