@@ -101,7 +101,6 @@ Edit `personality.txt` to change who the AI is. Then open `voice.py` and pick on
 - **Copy a voice:** make a `voices` folder and put a short, clear recording in it, such as `voices/my_voice.wav`. Set `VOICE_SAMPLE` to that path, and set `VOICE_SAMPLE_TEXT` to the exact words in the recording.
 - **Invent a voice:** leave `VOICE_SAMPLE_TEXT` empty and describe the voice in `VOICE_DESCRIPTION`.
 
-Only copy a voice if its owner said yes.
 
 ### 4. Set up the brain
 
@@ -161,7 +160,7 @@ MODEL = "qwen3.5:4b"
 
 You don't need `brain_address.txt`. Without it, `chat.py` uses Ollama on this PC.
 
-With more graphics memory, you can try `hf.co/mlabonne/Hermes-3-Llama-3.1-8B-lorablated-GGUF:Q4_K_M` (4.9 GB). Pull it and set `MODEL` the same way.
+With more graphics memory, you can try `hf.co/mlabonne/Hermes-3-Llama-3.1-8B-lorablated-GGUF:Q4_K_M` (4.9 GB) or higher. Pull it and set `MODEL` the same way.
 
 ## Run it
 
@@ -196,4 +195,3 @@ The Breeze TTS 2 model is for research and non-commercial use only, and so is th
 
 - Voice model: [Breeze TTS 2](https://huggingface.co/BreezeBlue/Breeze-TTS-2) by BreezeBlue, running on [Breeze-TTS-2.cpp](https://github.com/HoppouAI/Breeze-TTS-2.cpp) by HoppouAI
 - Chat model: [G4 MeroMero 26B](https://huggingface.co/zerofata/G4-MeroMero-26B-A4B-gguf) by zerofata
-- Inspired by [Project AIRI](https://github.com/moeru-ai/airi). The code here is separate. Built with help from Claude.
