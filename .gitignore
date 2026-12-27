@@ -11,3 +11,8 @@ history*.json
 history*.txt
 personality_old.txt
 voices/
+voice.py
+brain_address.txt
+
+# Safety copies made before big changes
+backup_*/

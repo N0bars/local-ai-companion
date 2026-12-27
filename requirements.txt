@@ -3,3 +3,4 @@ kokoro-onnx
 sounddevice
 chatterbox-tts
 setuptools<81
+requests
